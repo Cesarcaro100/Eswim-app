@@ -4,7 +4,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SwimTrack</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏊%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#e9f5fa;--sf:#fff;--ink:#0a2a43;--mu:#587487;--ln:#cfe3ec;--bl:#0a5aa8;--aq:#12b5cb;--go:#f2a900;--rd:#e5484d;--ac:#0a6fc2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071b2b;--sf:#0e2e47;--ink:#e8f4fa;--mu:#8fb0c4;--ln:#1c4766;--bl:#5ab0f0;--ac:#4aa8ec}}
@@ -16,7 +15,7 @@ header{border-radius:20px;padding:18px;margin-bottom:14px;color:#fff;background:
 header h1{margin:0;font-size:1.6rem;font-weight:800}header p{margin:2px 0 0;opacity:.9}
 #nx{margin-top:12px;background:rgba(255,255,255,.2);border-radius:12px;padding:9px 12px;font-weight:600}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
-nav button{flex:1;border:0;background:none;color:var(--mu);font:600 .85rem Outfit,sans-serif;padding:9px 2px;cursor:pointer}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:600 .74rem Outfit,sans-serif;padding:9px 2px;cursor:pointer}
 nav button span{display:block;font-size:1.3rem}nav button.on{color:var(--bl);box-shadow:inset 0 3px 0 var(--aq)}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
 h2{font-size:1.15rem;margin:0 0 8px}
@@ -25,8 +24,7 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 .row{display:flex;gap:8px;align-items:flex-end}.row>*{flex:1;min-width:0}
 .tm{display:flex;gap:6px;align-items:center}.tm input{text-align:center;font-size:1.3rem;font-weight:800}
 .btn{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--bl);color:#fff;font:800 1rem Outfit,sans-serif;padding:12px;cursor:pointer}
-:root[data-theme=dark] .btn,:root:not([data-theme=light]) .btn{color:#06223a}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .btn{color:#fff}}
+.btn{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#06223a}}:root[data-theme=dark] .btn{color:#06223a}
 .mini{flex:0 0 auto;border:0;background:var(--aq);color:#042233;font:800 .85rem Outfit,sans-serif;border-radius:10px;padding:10px 12px;cursor:pointer}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}
 .item:first-of-type{border-top:0}
@@ -48,6 +46,10 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 .gal img,.gal video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--ln);display:block}
 .gal figcaption{font-size:.8rem;color:var(--mu);padding:3px 2px}
 .gl{stroke:var(--ln);stroke-dasharray:3 4}.gt{fill:var(--mu);font:600 10px Outfit,sans-serif}.gv{fill:var(--ink);font:800 11px Outfit,sans-serif}
+.card.fd{padding:0;overflow:hidden}.fh{display:flex;gap:10px;align-items:center;padding:12px 14px 4px}.av{width:40px;height:40px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.ft{font-size:1.15rem;font-weight:800;padding:4px 14px}.fs{display:flex;gap:20px;padding:8px 14px 10px}.fs div{font-size:1.25rem;font-weight:800}.fs small{display:block;font-weight:400;font-size:.72rem;color:var(--mu)}
+.fp{width:100%;max-height:340px;object-fit:cover;display:block}.fx{padding:6px 14px 12px}.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bl)}
+nav button[data-v=r] span{background:var(--bl);color:#fff;border-radius:50%;width:40px;height:40px;line-height:40px;margin:-16px auto 0;box-shadow:0 2px 8px rgba(0,0,0,.3)}nav button[data-v=r].on{box-shadow:none}
 .by{text-align:center;color:var(--mu);font-size:.8rem;margin-top:16px}
 .rx{display:flex;gap:4px;margin-top:4px}.rx button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:99px;padding:3px 8px;cursor:pointer;font:inherit;font-size:.85rem}.rx button.on{background:var(--go);color:#3a2a00;border-color:var(--go)}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%;text-align:center}
@@ -57,254 +59,335 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 </style></head><body>
 <div class="wrap">
 <header><h1 id="hn">🏊 SwimTrack</h1><p id="hs">Natación · tiempos, calendario y amigos</p><div id="nx"></div></header>
-<main id="v"><div class="empty">Conectando con la nube…</div></main>
+<main id="v"><div class="empty">Conectando…</div></main>
 <footer class="by">Creada por Pablo Caro López · 2026<br>Todos los derechos reservados</footer>
 </div>
 <nav id="nav"></nav><div id="toast"></div>
 <div id="gate" hidden><div class="gb"><h2>¡Bienvenido a SwimTrack! 🏊</h2>
 <p class="sub">Crea tu perfil. Tu usuario es como te encuentran tus amigos (por ejemplo @pablo_nada).</p>
 <label for="gn">Tu nombre</label><input id="gn" maxlength="30" placeholder="Ej: Pablo">
-<label for="gu">Tu usuario</label><input id="gu" maxlength="21" placeholder="@usuario" autocapitalize="none"><label for="gc">Club (opcional)</label><input id="gc" maxlength="40" placeholder="Ej: Club Delfines">
+<label for="gu">Tu usuario</label><input id="gu" maxlength="21" placeholder="@usuario" autocapitalize="none"><label for="gs">Género</label><select id="gs"><option value="">Elige…</option><option value="M">Masculino</option><option value="F">Femenino</option></select><label for="gy">Año de nacimiento</label><input id="gy" inputmode="numeric" maxlength="4" placeholder="Ej: 2012"><label for="gc">Club (opcional)</label><input id="gc" maxlength="40" placeholder="Ej: Club Delfines">
 <button class="btn" data-a="user">Empezar</button></div></div>
-
 <script>
-const SB_URL = 'https://wiytcjpfpbdlgybjxacy.supabase.co';
-const SB_KEY = 'sb_publishable_0YDALzBGyJw1fcHyaQDAxw_Q8rKLE0n'; // Reemplaza con tu Publishable key exacta si cambia
-</script>
-
-<script>
-/* SwimTrack conectado a Supabase · © 2026 Pablo Caro López. Todos los derechos reservados. */
-(()=>{
-  const KEY_USER = 'swimtrack-sb-user-v1';
-  const sb = window.supabase.createClient(SB_URL, SB_KEY);
-  let me = localStorage.getItem(KEY_USER) || '';
-  let cache = { swimmers: {}, groups: {}, reacts: {} };
-  const subs = { swimmers: [], groups: [], reacts: [] };
-
-  function ensureMe(){
-    if(!me){
-      me = 'u_' + Math.random().toString(36).slice(2, 10);
-      localStorage.setItem(KEY_USER, me);
-    }
-    return me;
-  }
-
-  async function pullTable(tbl){
-    const { data, error } = await sb.from(tbl).select('*');
-    if(error) throw error;
-    const map = {};
-    if(tbl === 'swimmers'){
-      (data||[]).forEach(r=>{
-        map[r.usuario] = {
-          name: r.nombre || r.usuario,
-          username: r.usuario,
-          uname: r.usuario,
-          club: r.club || '',
-          coach: !!r.es_entrenador,
-          times: [], comps: [], media: [], friends: [], groups: [], goals: {}
-        };
-      });
-      const [{ data: ts }, { data: cs }, { data: fs }] = await Promise.all([
-        sb.from('tiempos').select('*'),
-        sb.from('competencias').select('*'),
-        sb.from('fotos').select('*')
-      ]);
-      (ts||[]).forEach(t=>{
-        if(!map[t.usuario]) map[t.usuario] = { name: t.nombre || t.usuario, username: t.usuario, uname: t.usuario, club: t.club||'', times:[], comps:[], media:[], friends:[], groups:[], goals:{} };
-        map[t.usuario].times.push({
-          id: t.id, ev: `${t.distancia} ${t.estilo}`, cr: t.piscina,
-          ms: t.ms || t.tiempo_centesimas || 0, d: t.fecha, m: t.m || t.competencia || '', sp: t.sp || []
-        });
-      });
-      (cs||[]).forEach(c=>{
-        if(!map[c.usuario]) map[c.usuario] = { name: c.usuario, username: c.usuario, uname: c.usuario, club:'', times:[], comps:[], media:[], friends:[], groups:[], goals:{} };
-        map[c.usuario].comps.push({ id: c.id, n: c.nombre, d: c.fecha, c: c.lugar || '' });
-      });
-      (fs||[]).forEach(p=>{
-        if(!map[p.usuario]) map[p.usuario] = { name: p.nombre || p.usuario, username: p.usuario, uname: p.usuario, club:'', times:[], comps:[], media:[], friends:[], groups:[], goals:{} };
-        map[p.usuario].media.push({ mid: p.id, id: p.url_foto, t: p.competencia || '', d: (p.creado_en||'').slice(0,10) });
-      });
-      try{
-        const extra = JSON.parse(localStorage.getItem('swimtrack-extra-'+ensureMe()) || '{}');
-        if(map[me]){
-          map[me].friends = extra.friends || [];
-          map[me].groups = extra.groups || [];
-          map[me].goals = extra.goals || {};
-        }
-      }catch(e){}
-    } else if(tbl === 'groups'){
-      (data||[]).forEach(g=>{ map[g.id] = { name: g.name, owner: g.owner }; });
-    } else if(tbl === 'reacts'){
-      (data||[]).forEach(r=>{ map[r.usuario] = { items: r.items || {} }; });
-    }
-    cache[tbl] = map;
-    return { docs: Object.keys(map).map(id=>({ id, exists:true, data:()=>map[id] })) };
-  }
-
-  async function fireAll(){
-    for(const tbl of ['swimmers','groups','reacts']){
-      const snap = await pullTable(tbl);
-      (subs[tbl]||[]).forEach(fn=>fn(snap));
-    }
-  }
-
-  sb.channel('swimtrack-live')
-    .on('postgres_changes', { event: '*', schema: 'public' }, () => { fireAll().catch(()=>{}); })
-    .subscribe();
-
-  const doc = path => {
-    const [colName, id] = path.split('/');
-    return {
-      set: async val => {
-        if(colName === 'swimmers'){
-          const handle = (val.username || val.uname || id || ensureMe()).replace('@','').trim().toLowerCase();
-          me = handle;
-          localStorage.setItem(KEY_USER, me);
-          await sb.from('perfiles').upsert({
-            usuario: handle,
-            nombre: val.name || handle,
-            club: val.club || '',
-            es_entrenador: !!val.coach
-          }, { onConflict: 'usuario' });
-
-          localStorage.setItem('swimtrack-extra-'+me, JSON.stringify({
-            friends: val.friends || [],
-            groups: val.groups || [],
-            goals: val.goals || {}
-          }));
-
-          // Sincronizar tiempos nuevos
-          const prevT = (cache.swimmers[handle]||{}).times || [];
-          const prevIds = new Set(prevT.map(x=>x.id));
-          for(const t of (val.times||[])){
-            if(!prevIds.has(t.id)){
-              const [distStr, ...restEst] = String(t.ev||'100 Libre').split(' ');
-              await sb.from('tiempos').insert({
-                usuario: handle,
-                nombre: val.name || handle,
-                club: val.club || '',
-                estilo: restEst.join(' ') || 'Libre',
-                distancia: parseInt(distStr,10) || 100,
-                piscina: t.cr || '25 m',
-                fecha: t.d,
-                ms: t.ms,
-                tiempo_texto: String(t.ms),
-                tiempo_centesimas: t.ms,
-                m: t.m || '',
-                competencia: t.m || '',
-                sp: t.sp || []
-              });
-            }
-          }
-          const curTIds = new Set((val.times||[]).map(x=>x.id));
-          for(const oldT of prevT){
-            if(!curTIds.has(oldT.id)) await sb.from('tiempos').delete().eq('id', oldT.id);
-          }
-
-          // Sincronizar competencias nuevas o borradas
-          const prevC = (cache.swimmers[handle]||{}).comps || [];
-          const prevCIds = new Set(prevC.map(x=>x.id));
-          for(const c of (val.comps||[])){
-            if(!prevCIds.has(c.id)){
-              await sb.from('competencias').insert({
-                usuario: handle,
-                nombre: c.n,
-                fecha: c.d,
-                lugar: c.c || ''
-              });
-            }
-          }
-          const curCIds = new Set((val.comps||[]).map(x=>x.id));
-          for(const oldC of prevC){
-            if(!curCIds.has(oldC.id)) await sb.from('competencias').delete().eq('id', oldC.id);
-          }
-
-          // Sincronizar fotos borradas (las nuevas se suben en assets.upload)
-          const prevM = (cache.swimmers[handle]||{}).media || [];
-          const curMIds = new Set((val.media||[]).map(x=>x.mid));
-          for(const oldM of prevM){
-            if(!curMIds.has(oldM.mid)) await sb.from('fotos').delete().eq('id', oldM.mid);
-          }
-        } else if(colName === 'groups'){
-          await sb.from('groups').upsert({ id, name: val.name, owner: val.owner || ensureMe() });
-        } else if(colName === 'reacts'){
-          await sb.from('reacts').upsert({ usuario: id, items: val.items || {} }, { onConflict: 'usuario' });
-        }
-        await fireAll();
-      }
-    };
-  };
-
-  const collection = colName => ({
-    onSnapshot(next){
-      subs[colName].push(next);
-      pullTable(colName).then(next).catch(()=>{});
-      return ()=>{};
-    }
-  });
-
-  const caps = {
-    user: { id: async () => ensureMe() },
-    db: { doc, collection },
-    assets: {
-      upload: async file => {
-        if(!file.type.startsWith('image/')) throw new Error('solo fotos');
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-        const path = `${ensureMe()}/${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
-        const { error } = await sb.storage.from('fotos-competencias').upload(path, file, { cacheControl: '3600', upsert: false });
-        if(error) throw error;
-        const { data } = sb.storage.from('fotos-competencias').getPublicUrl(path);
-        const curProfile = cache.swimmers[ensureMe()] || {};
-        await sb.from('fotos').insert({
-          usuario: ensureMe(),
-          nombre: curProfile.name || ensureMe(),
-          competencia: (document.querySelector('#fc')?.value || '').trim(),
-          url_foto: data.publicUrl
-        });
-        return { id: data.publicUrl };
-      }
-    },
-    downloads: {
-      save: async ({ filename, data }) => {
-        const a = document.createElement('a');
-        const u = URL.createObjectURL(new Blob([data], { type: 'text/plain;charset=utf-8' }));
-        a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(()=>URL.revokeObjectURL(u), 3000);
-      }
-    }
-  };
-
-  window.claude = { use: async name => caps[name] || null };
+/* SwimTrack versión independiente · © 2026 Pablo Caro López. Todos los derechos reservados. */
+window.OFFLINE=true;
+(()=>{const KEY='swimtrack-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const ls=new Map(),put=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const snap=c=>({docs:Object.keys(st[c]||{}).map(id=>({id,exists:true,data:()=>st[c][id]}))});
+const fire=c=>(ls.get(c)||[]).forEach(f=>f(snap(c)));
+const doc=p=>{const[c,id]=p.split('/');return{set:async d=>{(st[c]=st[c]||{})[id]=JSON.parse(JSON.stringify(d));put();fire(c)}}};
+const col=c=>({onSnapshot(n){const a=ls.get(c)||[];a.push(n);ls.set(c,a);setTimeout(()=>n(snap(c)),0);return()=>{}}});
+const MT={ics:'text/calendar',csv:'text/csv',json:'application/json'};
+const caps={user:{id:async()=>'me'},db:{doc,collection:col},
+assets:{upload:async f=>{if(!f.type.startsWith('image/'))throw new Error('solo fotos');const im=await createImageBitmap(f),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return{id:c.toDataURL('image/jpeg',.7)}}},
+downloads:{save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:MT[filename.split('.').pop()]||'text/plain'}));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}}};
+window.__st={get:()=>st,put,fire};
+window.claude={use:async n=>caps[n]||null};
 })();
 </script>
-
 <script>
 /* © 2026 Pablo Caro López. Creada por Pablo Caro López. Todos los derechos reservados. Prohibida su copia o distribución sin autorización. */
 const ES=['Libre','Espalda','Pecho','Mariposa','Combinado'],DS=[50,100,200,400,800,1500],PS=['25 m','50 m'];
-const TB=[['t','⏱️','Tiempos'],['c','📅','Calendario'],['a','👥','Amigos'],['p','📸','Fotos']];
-const S={tab:'t',k:'',f:'',sc:'fr',rk:'',mo:new Date()};S.mo.setDate(1);
+const TB=[['n','🌊','Noticias'],['t','👤','Tú'],['r','➕','Grabar'],['c','📅','Agenda'],['a','👥','Amigos'],['p','📸','Fotos']];
+const S={tab:'n',k:'',f:'',sc:'fr',rk:'',mo:new Date()};S.mo.setDate(1);
 let db,as,dw,me,all={},rx={},grp={},ready=false,tt;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=()=>all[me]||{},L=(o,k)=>Array.isArray((o||{})[k])?o[k]:[],uid=()=>Math.random().toString(36).slice(2,8);
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fdate=s=>{const p=String(s||'2026-01-01').split('-');return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})};
+const fdate=s=>{const p=s.split('-');return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})};
 const fmt=ms=>{const c=Math.round(ms/10),m=Math.floor(c/6000),s=Math.floor(c%6000/100);return(m?m+':'+String(s).padStart(2,'0'):s)+'.'+String(c%100).padStart(2,'0')};
-const dl=s=>{const p=String(s||'').split('-'),n=Math.round((new Date(p[0],p[1]-1,p[2])-new Date(new Date().toDateString()))/864e5);return n<=0?'¡hoy!':n==1?'mañana':'faltan '+n+' días'};
+const dl=s=>{const p=s.split('-'),n=Math.round((new Date(p[0],p[1]-1,p[2])-new Date(new Date().toDateString()))/864e5);return n<=0?'¡hoy!':n==1?'mañana':'faltan '+n+' días'};
 const pt=v=>{const m=String(v).trim().match(/^(?:(\d+):)?(\d{1,2})(?:[.,](\d{1,2}))?$/);return m?(((+(m[1]||0))*60+ +m[2])*100+ +((m[3]||'0').padEnd(2,'0')))*10:null};
-const bsrc=id=>String(id).startsWith("http")||String(id).startsWith("data:")?id:"/_blob/"+id;
-const SW={run:false,t0:0,el:0,laps:[]},swms=()=>SW.run?SW.el+Date.now()-SW.t0:SW.el;
-setInterval(()=>{const e=document.querySelector('#sw');if(e&&SW.run)e.textContent=fmt(swms())},50);
 const ics=c=>{const f=s=>s.replace(/-/g,''),nx=new Date(c.d+'T00:00:00');nx.setDate(nx.getDate()+1);return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SwimTrack//ES','BEGIN:VEVENT','UID:'+c.id+'@swimtrack','DTSTAMP:'+f(iso(new Date()))+'T000000Z','DTSTART;VALUE=DATE:'+f(c.d),'DTEND;VALUE=DATE:'+f(iso(nx)),'SUMMARY:🏊 '+String(c.n).replace(/[,;]/g,' '),'LOCATION:'+String(c.c||'').replace(/[,;]/g,' '),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Mañana compites','TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')};
 const rxs=mid=>Object.keys(rx).map(u=>({u,...(((rx[u]||{}).items||{})[mid]||{})})).filter(r=>r.e||r.c);
 async function rset(mid,p){const it={...((rx[me]||{}).items||{})},n={...(it[mid]||{}),...p};if(!n.e&&!n.c)delete it[mid];else it[mid]=n;try{await db.doc('reacts/'+me).set({items:it})}catch(e){say('No se pudo guardar.')}render(true)}
 const rxh=mid=>{const rs=rxs(mid),mi=rs.find(r=>r.u===me)||{};return `<div class="rx">${['🔥','👏','❤️'].map(e=>`<button class="${mi.e===e?'on':''}" data-a="rx" data-v="${esc(mid)}" data-e="${e}">${e} ${rs.filter(r=>r.e===e).length||''}</button>`).join('')}</div>${rs.filter(r=>r.c).slice(-3).map(r=>`<div class="sub"><b>${nm(r.u)}:</b> ${esc(r.c)}</div>`).join('')}<div class="row" style="margin-top:4px"><input id="c_${esc(mid)}" maxlength="80" placeholder="Comentar…" style="padding:6px"><button class="mini" data-a="cmt" data-v="${esc(mid)}">➤</button></div>`};
-function badges(d){const ts=L(d,'times'),fr=L(d,'friends').length,g=d.goals||{},by={};let rec=0;
+const bsrc=id=>String(id).startsWith('data:')?id:'/_blob/'+id;
+const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const wkDist=(u,f)=>L(all[u],'acts').filter(a=>a.d>=iso(f)).reduce((s,a)=>s+(a.dist||0),0);
+const pace=(ms,m)=>fmt(ms/m*100);
+const fdur=ms=>{const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' h '+m+' min':m+' min'};
+const NW={items:[],t:0,k:0,busy:false,err:false};
+try{const c=JSON.parse(localStorage.getItem('swimtrack-news'));if(c&&Array.isArray(c.items)){NW.items=c.items;NW.t=c.t}}catch(e){}
+const FEEDS=[['Google Noticias','https://news.google.com/rss/search?q=nataci%C3%B3n&hl=es-419&gl=MX&ceid=MX:es-419'],['Swimming World','https://www.swimmingworldmagazine.com/news/feed/']];
+async function newsLoad(force){if(NW.busy||(!force&&Date.now()-NW.k<18e5))return;NW.busy=true;NW.err=false;NW.k=Date.now();
+  try{const rs=await Promise.all(FEEDS.map(async([n,u])=>{try{const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u)),j=await r.json();return j.status==='ok'?j.items.slice(0,8).map(i=>({s:n,t:String(i.title||''),l:String(i.link||''),d:String(i.pubDate||'')})):[]}catch(e){return[]}}));
+    const seen=new Set(),it=rs.flat().filter(i=>i.t&&/^https:\/\//.test(i.l)&&!seen.has(i.t)&&seen.add(i.t)).sort((a,b)=>a.d<b.d?1:-1).slice(0,14);
+    if(it.length){NW.items=it;NW.t=Date.now();try{localStorage.setItem('swimtrack-news',JSON.stringify({t:NW.t,items:it}))}catch(e){}}else NW.err=true}catch(e){NW.err=true}
+  NW.busy=false;if(S.tab==='n')render(true)}
+const NEWS=[
+['🌍','Lluvia de récords en el Mundial de piscina corta','En Pekín, el campeonato de 25 m llevaba 23 récords del mundo tras cuatro de sus seis días, con la meta de superar los 30 de la edición anterior.','Associated Press','4 dic','https://www.dcourier.com/sports/world-records-tally-reaches-23-after-4-of-6-days-at-the-short-course-swimming/article_a72f95e0-efad-5c06-8623-77bc92cb0b3e.html'],
+['🇫🇷','Marchand pulveriza su propio récord en 200 combinado','El francés bajó casi dos segundos su marca mundial (1:46.98) en la primera jornada y después también ganó el 400 combinado.','World Aquatics','1 dic','https://www.worldaquatics.com/news/4617463/day-1'],
+['🇺🇸','Douglass y Walsh siguen rompiendo marcas','Kate Douglass volvió a bajar el récord mundial de 200 combinado y Gretchen Walsh mejoró el suyo en 50 mariposa.','World Aquatics','1 dic','https://www.worldaquatics.com/news/4617463/day-1'],
+['🇿🇦','Coetze, récord mundial en espalda','Pieter Coetze nadó el 100 espalda en 47.89, 0.27 s menos que la marca anterior, y días después también batió el récord de 50 espalda.','Associated Press','2 dic','https://www.foxsports.com/articles/summer/americans-curzan-and-mathias-among-swimmers-setting-six-more-world-records-at-shortcourse-worlds'],
+['🇨🇳','China celebra en casa','Tang Qianting rompió un récord mundial de 100 pecho que llevaba 13 años vigente, en una jornada con seis nuevas marcas.','CGTN','3 dic','https://news.cgtn.com/news/2026-12-03/Tang-Qianting-shatters-world-record-as-six-new-marks-set-in-Beijing-1SzfBhotQVG/p.html'],
+['🇹🇷','Oro histórico para Turquía','Turquía consiguió una medalla de oro histórica en el Mundial de piscina corta.','Hürriyet Daily News','7 dic','https://www.hurriyetdailynews.com/turkish-swimmer-wins-historic-gold-at-world-short-course-swimming-championships-230254'],
+['🕊️','Adiós a Darren Murray','Murió a los 35 años el nadador sudafricano, ganador de títulos africanos y medallas internacionales; el Ministerio de Deporte le rindió homenaje.','Briefly News','3 dic','https://briefly.co.za/sports/260917-gayton-mckenzie-pays-tribute-late-olympic-swimmer-darren-murray/']];
+function vN(d){const ago=()=>{const m=Math.round((Date.now()-NW.t)/6e4);return m<1?'ahora':m<60?'hace '+m+' min':'hace '+Math.round(m/60)+' h'};
+  const lk=u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:var(--bl);font-weight:800;text-decoration:none">Leer más ↗</a>`;
+  const st=NW.busy?'⏳ Buscando las últimas noticias…':NW.items.length?'🟢 En vivo · actualizado '+ago():NW.err?'⚠️ No se pudo actualizar ahora. Mostrando la selección guardada del 7 dic 2026.':'Selección guardada del 7 dic 2026.';
+  return `<div class="tip"><b>Noticias de natación 🌊</b><div>${st}</div><button class="mini" style="margin-top:8px" data-a="nw"${NW.busy?' disabled':''}>🔄 Actualizar</button></div>${NW.items.map(i=>`<div class="card"><b>${esc(i.t)}</b><div class="sub">${esc(i.s)}${/^\d{4}-\d\d-\d\d/.test(i.d)?' · '+fdate(i.d.slice(0,10)):''}</div>${lk(i.l)}</div>`).join('')}${NW.items.length?'<h2>Destacadas del 7 dic 2026</h2>':''}${NEWS.map(n=>`<div class="card"><div style="display:flex;gap:10px"><div style="font-size:1.8rem">${n[0]}</div><div><b style="font-size:1.05rem">${esc(n[1])}</b><div class="sub" style="margin:2px 0 6px">${esc(n[3])} · ${esc(n[4])}</div><div>${esc(n[2])}</div>${lk(n[5])}</div></div></div>`).join('')}<div class="card"><h2>Más noticias</h2><a href="https://www.swimmingworldmagazine.com/news/" target="_blank" rel="noopener noreferrer" style="color:var(--bl);font-weight:800">Swimming World ↗</a><br><a href="https://www.worldaquatics.com/" target="_blank" rel="noopener noreferrer" style="color:var(--bl);font-weight:800">World Aquatics ↗</a></div>`}
+function vR(d){return `<div class="tip"><b>Cómo se usa:</b> al terminar de nadar, anota cuántos metros hiciste y cuánto duró. La app calcula tu ritmo por cada 100 m y tus amigos pueden darte 👏 y comentar. Para una carrera de competencia usa la pestaña 👤 Tú.</div>
+ <div class="card"><h2>Nuevo entrenamiento ➕</h2><label>Título</label><input id="at" maxlength="50" placeholder="Ej: Series de 100 por la mañana">
+ <div class="row"><div><label>Distancia (metros)</label><input id="ad" inputmode="numeric" placeholder="2000"></div><div><label>Duración (minutos)</label><input id="am" inputmode="decimal" placeholder="45"></div></div>
+ <div class="row"><div><label>Estilo</label><select id="ae"><option>Mixto</option>${opts(ES)}</select></div><div><label>Esfuerzo</label><select id="af"><option value="1">😌 Suave</option><option value="2" selected>🙂 Normal</option><option value="3">😅 Fuerte</option><option value="4">🥵 Muy fuerte</option><option value="5">💀 Máximo</option></select></div></div>
+ <label>Notas (opcional)</label><input id="an" maxlength="120" placeholder="¿Cómo te sentiste?"><label>Foto (opcional)</label><input type="file" id="ap" accept="image/*"><button class="btn" data-a="adda">Publicar</button></div>`}
+async function importCard(f){try{const c=JSON.parse(await f.text()),dd=c.doc;if(!dd||!dd.uname||dd.uname===(D().uname))throw 0;const id='p_'+dd.uname,st=__st.get();
+  st.swimmers=st.swimmers||{};st.swimmers[id]={...dd,friends:[me],coach:false,media:L(dd,'media').slice(-6)};st.groups=st.groups||{};
+  Object.entries(c.groups||{}).forEach(([g,v])=>{st.groups[g]={name:String((v||{}).name||'Grupo').slice(0,30)}});
+  const m=st.swimmers[me]||{};m.friends=[...new Set([...L(m,'friends'),id])];st.swimmers[me]=m;__st.put();__st.fire('swimmers');__st.fire('groups');say('¡Amigo agregado! 🤝')}catch(e){say('Ese archivo no es una tarjeta válida o no hay espacio.')}if($('#imp'))$('#imp').value=''}
+function badges(d){const ts=L(d,'times'),fr=L(d,'friends').filter(mutual).length,g=d.goals||{},by={};let rec=0;
   ts.slice().sort((a,b)=>a.d<b.d?-1:1).forEach(t=>{const k=K(t);if(by[k]!=null&&t.ms<by[k])rec++;if(by[k]==null||t.ms<by[k])by[k]=t.ms});
   const hit=Object.keys(g).filter(k=>by[k]!=null&&by[k]<=g[k]).length;
   return [['🏊','Primer tiempo',ts.length>=1],['🔟','10 tiempos',ts.length>=10],['🎉','Primer récord',rec>=1],['🔥','5 récords',rec>=5],['🎯','Meta lograda',hit>=1],['📅','Primera competencia',L(d,'comps').length>=1],['📸','Primera foto',L(d,'media').length>=1],['🤝','Primer amigo',fr>=1],['🏆','5 amigos',fr>=5]]}
-const K=t=>t.ev+' · '+t.cr,nm=u=>esc((all[u]||{}).name||(all[u]||{}).username||u);
-const circle=()=>Object.keys(all);
+const K=t=>t.ev+' · '+t.cr,nm=u=>esc((all[u]||{}).name||(all[u]||{}).username||'Nadador');
+const mutual=u=>L(D(),'friends').includes(u)&&L(all[u],'friends').includes(me);
+const sameG=u=>L(all[u],'groups').some(g=>L(D(),'groups').includes(g));
+const circle=()=>Object.keys(all).filter(u=>u===me||mutual(u)||sameG(u));
 const best=(u,k)=>{const a=L(all[u],'times').filter(t=>K(t)===k).map(t=>t.ms);return a.length?Math.min(...a):null};
 const opts=(a,v)=>a.map(x=>`<option${String(x)===String(v)?' selected':''}>${esc(x)}</option>`).join('');
-function say(t){const e=$('#toast');e.textContent=t;e.classLis
+function say(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+async function save(p){try{await db.doc('swimmers/'+me).set({...D(),...p})}catch(e){say('No se pudo guardar. Intenta de nuevo.')}render(true)}
+
+function render(f){
+  if(!ready)return;const a=document.activeElement;
+  if(!f&&a&&a.closest&&a.closest('#v')&&/INPUT|SELECT/.test(a.tagName))return;
+  const d=D(),td=iso(new Date());$('#gate').hidden=!!d.username;
+  $('#hn').textContent='🏊 '+(d.name||d.username||'SwimTrack');$('#hs').textContent=d.club?'Natación · '+d.club:'Natación · tiempos, calendario y amigos';
+  const nx=L(d,'comps').filter(c=>c.d>=td).sort((a,b)=>a.d<b.d?-1:1)[0];
+  $('#nx').innerHTML=nx?`📅 Próxima: <b>${esc(nx.n)}</b> · ${dl(nx.d)}`:'📅 Aún no tienes competencias próximas';
+  $('#nav').innerHTML=TB.map(([k,i,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?'on':''}"><span>${i}</span>${l}</button>`).join('');
+  $('#v').innerHTML=({n:vN,t:vT,r:vR,c:vC,a:vA,p:vP})[S.tab](d);if(S.tab==='n')newsLoad();
+}
+
+const EVK=['50 L','100 L','200 L','400 L','800 L','1500 L','50 E','100 E','200 E','50 P','100 P','200 P','50 M','100 M','200 M','200 CI','400 CI'],STN={L:'Libre',E:'Espalda',P:'Pecho',M:'Mariposa',CI:'Combinado'};
+/* Marcas mínimas 2026. Infantiles: columnas 10,11,12,13 años. Nacional interclubes: 14,15,Juvenil B (16-17),Junior (18-20),Mayores. */
+const MK={
+iM:`38,03 34,71 31,57 29,51
+1:24,79 1:17,40 1:09,72 1:05,79
+3:08,71 2:49,45 2:32,19 2:23,66
+6:33,15 5:57,41 5:27,88 5:05,12
+- 12:46,57 11:36,88 10:40,42
+- - - 20:53,49
+48,51 42,11 - -
+- 1:31,55 1:26,26 1:19,28
+- - 3:05,84 2:48,88
+53,87 48,95 - -
+- 1:48,11 1:36,89 1:28,42
+- - 3:29,93 3:11,68
+45,08 40,14 - -
+- 1:37,95 1:23,83 1:16,09
+- - 3:24,49 3:08,57
+3:40,99 3:11,61 2:58,35 2:44,89
+- - 6:54,10 6:16,88`,
+iF:`38,76 34,73 32,87 31,69
+1:27,16 1:16,22 1:11,58 1:09,23
+3:10,51 2:50,33 2:36,94 2:30,55
+6:40,30 6:03,91 5:35,95 5:23,40
+- 12:55,05 11:44,59 11:15,76
+- - - 21:55,19
+47,00 42,30 - -
+- 1:31,78 1:26,19 1:21,39
+- - 3:04,29 2:56,75
+53,95 48,12 - -
+- 1:46,47 1:36,83 1:32,92
+- - 3:30,14 3:24,85
+48,46 39,85 - -
+- 1:40,54 1:27,33 1:21,84
+- - 3:34,78 3:17,57
+3:38,35 3:13,92 3:01,59 2:54,51
+- - 6:42,50 6:13,41`,
+nM:`27,23 26,52 25,55 25,29 25,02
+59,76 58,38 56,19 54,73 54,73
+2:13,27 2:09,55 2:04,24 2:03,20 2:01,11
+4:48,25 4:38,87 4:28,39 4:30,14 4:30,14
+10:02,46 9:41,01 9:33,30 9:33,30 9:33,30
+19:26,75 18:47,07 18:33,39 18:33,39 18:32,45
+33,04 31,61 29,78 29,45 29,45
+1:11,94 1:09,25 1:05,29 1:05,11 1:05,11
+2:38,81 2:34,56 2:23,82 2:23,82 2:23,82
+35,94 34,30 32,87 32,39 32,39
+1:21,42 1:19,15 1:13,95 1:13,09 1:13,09
+3:01,44 2:52,18 2:45,88 2:44,11 2:44,11
+29,29 28,23 27,27 26,86 26,79
+1:07,00 1:03,85 1:00,31 1:00,31 1:00,31
+2:44,50 2:36,87 2:22,42 2:22,42 2:22,42
+2:32,49 2:29,21 2:23,68 2:22,51 2:22,51
+5:50,53 5:34,44 5:16,92 5:16,01 5:11,42`,
+nF:`30,79 30,79 29,94 29,63 29,00
+1:07,68 1:07,68 1:05,32 1:04,28 1:03,24
+2:29,57 2:29,57 2:23,92 2:21,91 2:19,91
+5:18,79 5:18,79 5:10,59 5:07,80 5:05,01
+11:17,47 11:17,47 11:02,82 10:47,33 10:32,04
+22:25,75 21:46,14 20:59,87 20:35,04 20:10,21
+37,42 36,79 35,73 35,40 35,07
+1:21,40 1:20,85 1:17,43 1:17,09 1:16,75
+2:55,11 2:57,30 2:50,44 2:50,10 2:49,77
+42,37 42,11 39,16 39,03 38,90
+1:32,89 1:32,89 1:27,55 1:26,77 1:26,00
+3:25,97 3:25,97 3:13,82 3:12,11 3:10,41
+33,92 33,92 32,33 32,16 32,00
+1:21,51 1:20,99 1:16,30 1:14,82 1:13,34
+3:19,27 2:54,27 2:54,27 2:54,27 2:54,27
+2:52,66 2:54,27 2:46,11 2:45,50 2:44,90
+6:16,45 6:16,45 6:04,57 5:57,39 5:50,20`};
+const mp=v=>{const m=String(v||'').match(/^(?:(\d+):)?(\d+),(\d\d)$/);return m?((+(m[1]||0))*60+ +m[2])*1000+ +m[3]*10:null};
+function mcol(by){const a=new Date().getFullYear()-by;if(a<10)return null;if(a<=13)return{t:'i',i:a-10,l:'Infantil · '+a+' años',n:'Marcas mínimas infantiles 2026'};
+  const i=a<=14?0:a==15?1:a<=17?2:a<=20?3:4;return{t:'n',i,l:['14 años','15 años','Juvenil B (16-17)','Junior (18-20)','Mayores'][i],n:'Marcas mínimas Nacional interclubes 2026'}}
+function mcard(d){if(!d.by||!d.sx)return '';const c=mcol(d.by);
+  if(!c)return `<div class="card"><h2>Marcas mínimas 🎯</h2><div class="sub">Las tablas empiezan desde los 10 años.</div></div>`;
+  const ls=MK[c.t+d.sx].split('\n'),T=L(d,'times');let ok=0,tot=0;
+  const rows=EVK.map((k,j)=>{const mk=mp(ls[j].split(' ')[c.i]);if(mk==null)return '';tot++;const[di,st]=k.split(' '),ev=di+' '+STN[st],bs=T.filter(t=>t.ev===ev).map(t=>t.ms),b=bs.length?Math.min(...bs):null;
+    let r;if(b==null)r='<span class="sub">Sin tiempo</span>';else if(b<=mk){ok++;r=`<b style="color:#12a36b">✅ ${fmt(mk-b)} s mejor</b>`}else r=`<b style="color:var(--bl)">Faltan ${fmt(b-mk)} s</b>`;
+    return `<div class="item"><div><b>${ev}</b><div class="sub">Marca: ${fmt(mk)}${b!=null?' · tu mejor: '+fmt(b):''}</div></div><div style="text-align:right">${r}</div></div>`}).join('');
+  return `<div class="card"><h2>Marcas mínimas 2026 🎯</h2><div class="sub">${esc(c.n)}<br>${d.sx==='M'?'Masculino':'Femenino'} · ${esc(c.l)}</div><p style="margin:8px 0 0;font-weight:800">Marcas logradas: ${ok} de ${tot}</p>${rows}</div>`}
+const catg=by=>{const a=new Date().getFullYear()-by;return a>=21?'Mayores':a>=18?'Junior':a>=16?'Juvenil B':a>=14?'Juvenil A':a>=12?'Infantil B':a>=10?'Infantil A':'Sin categoría'};
+function pcard(d){const yr=new Date().getFullYear();
+  return `<div class="card"><h2>Mis datos 🏊</h2><div class="item"><span class="sub">Nadador</span><b>${esc(d.name||'')} <span class="sub">@${esc(d.username)}</span></b></div>${d.club?`<div class="item"><span class="sub">Club</span><b>${esc(d.club)}</b></div>`:''}${d.by?`<div class="item"><span class="sub">Año de nacimiento</span><b>${d.by}</b></div><div class="item"><span class="sub">Categoría ${yr}</span><span class="pb" style="font-size:1rem;padding:3px 14px;margin:0">${catg(d.by)}</span></div><div class="sub">Edad en ${yr}: ${yr-d.by} años. La categoría se recalcula sola cada año.</div>`:'<div class="tip">Agrega tu año de nacimiento para calcular tu categoría.</div>'}${d.sx?`<div class="item"><span class="sub">Género</span><b>${d.sx==='M'?'Masculino':'Femenino'}</b></div>`:`<div class="tip">Elige tu género para comparar tus marcas mínimas.</div><div class="row"><select id="sxs"><option value="M">Masculino</option><option value="F">Femenino</option></select><button class="mini" data-a="setsx">Guardar</button></div>`}<div class="row" style="margin-top:8px"><input id="by" inputmode="numeric" maxlength="4" placeholder="${d.by?'Corregir año':'Ej: 2012'}"><button class="mini" data-a="setby">${d.by?'Cambiar':'Guardar'}</button></div></div>`}
+function vT(d){
+  const ts=L(d,'times'),keys=[...new Set(ts.map(K))].sort(),b={};
+  ts.forEach(t=>{const k=K(t);if(!b[k]||t.ms<b[k].ms)b[k]=t});
+  if(!keys.includes(S.k))S.k=keys[0]||'';if(S.f&&!keys.includes(S.f))S.f='';
+  const pts=ts.filter(t=>K(t)===S.k).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+  let g='<div class="empty">Aquí verás cómo bajan tus tiempos 🏊</div>',note='';
+  if(pts.length==1)g='<div class="empty">Guarda un segundo tiempo de esta prueba para ver tu curva.</div>';
+  if(pts.length>1){
+    const W=320,H=200,l=14,r=14,T=26,B=34;let lo=Math.min(...pts.map(p=>p.ms)),hi=Math.max(...pts.map(p=>p.ms));const pd=Math.max((hi-lo)*.2,200);lo-=pd;hi+=pd;
+    const X=i=>l+(W-l-r)*i/(pts.length-1),Y=v=>T+(H-T-B)*(v-lo)/(hi-lo),bi=pts.reduce((m,p,i)=>p.ms<pts[m].ms?i:m,0);
+    const ln=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.ms).toFixed(1)).join('');
+    g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progreso de ${esc(S.k)}"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12b5cb" stop-opacity=".45"/><stop offset="1" stop-color="#12b5cb" stop-opacity="0"/></linearGradient></defs>
+    ${[0,1,2].map(i=>{const y=T+(H-T-B)*i/2;return `<line class="gl" x1="${l}" x2="${W-r}" y1="${y}" y2="${y}"/>`}).join('')}
+    <path d="${ln}L${X(pts.length-1)} ${H-B}L${X(0)} ${H-B}Z" fill="url(#ag)"/><path d="${ln}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map((p,i)=>i==bi?`<text x="${X(i)}" y="${Y(p.ms)+6}" text-anchor="middle" font-size="20">⭐</text><text class="gv" x="${Math.min(Math.max(X(i),26),W-26)}" y="${Y(p.ms)-14}" text-anchor="middle">${fmt(p.ms)}</text>`:`<circle cx="${X(i)}" cy="${Y(p.ms)}" r="5" fill="var(--sf)" stroke="var(--ac)" stroke-width="3"/>${pts.length<=8?`<text class="gt" x="${X(i)}" y="${Y(p.ms)-10}" text-anchor="middle">${fmt(p.ms)}</text>`:''}`).join('')}
+    <text class="gt" x="${l}" y="${H-12}">${fdate(pts[0].d)}</text><text class="gt" x="${W-r}" y="${H-12}" text-anchor="end">${fdate(pts[pts.length-1].d)}</text></svg>`;
+    const df=pts[0].ms-pts[pts.length-1].ms;note=`<p style="text-align:center;font-weight:600;margin:6px 0 0">${df>0?'Bajaste <b>'+fmt(df)+' s</b> desde tu primer registro 🎉':df<0?'Subiste '+fmt(-df)+' s: sigue entrenando 💪':'Mismo tiempo que al inicio'}</p>`;
+  }
+  const li=ts.filter(t=>!S.f||K(t)===S.f).sort((x,y)=>x.d<y.d?1:-1);
+  const et=S.ed&&ts.find(t=>t.id===S.ed),src=et||S.dr||{},c0=Math.round((src.ms||0)/10),fv={es:et?et.ev.split(' ')[1]:'Libre',di:et?et.ev.split(' ')[0]:100,pi:et?et.cr:'25 m',fe:et?et.d:iso(new Date()),mm:src.ms?(Math.floor(c0/6000)||''):'',ss:src.ms?String(Math.floor(c0%6000/100)).padStart(2,'0'):'',cc:src.ms?String(c0%100).padStart(2,'0'):'',lg:et?et.m||'':'',sp:(src.sp||[]).map(fmt).join(', ')};
+  const gl=(d.goals||{})[S.k],cur=b[S.k]?b[S.k].ms:null;
+  const gh=S.k?`<div style="margin-top:10px;border-top:1px solid var(--ln);padding-top:10px"><b>🎯 Meta${gl?': '+fmt(gl):''}</b> ${gl&&cur!=null?(cur<=gl?'<span class="pb">¡LOGRADA!</span><div class="sub">Superaste tu meta por '+fmt(gl-cur)+' s. ¡Fija una más rápida!</div>':'<div class="sub">Te faltan <b>'+fmt(cur-gl)+' s</b> para lograrla. ¡Tú puedes!</div>'):'<div class="sub">Fija el tiempo que quieres lograr en esta prueba.</div>'}<div class="row" style="margin-top:6px"><input id="gt" placeholder="Ej: 1:02.00" inputmode="decimal"><button class="mini" data-a="goal">${gl?'Cambiar':'Fijar meta'}</button></div></div>`:'';
+  const bd=badges(d),nb=bd.filter(x=>x[2]).length;
+  const res=`<div class="card"><h2>Mi resumen</h2><div class="row" style="text-align:center"><div><div class="t">${ts.length}</div><div class="sub">tiempos</div></div><div><div class="t">${keys.length}</div><div class="sub">pruebas</div></div><div><div class="t">${L(d,'comps').length}</div><div class="sub">competencias</div></div></div><h2 style="margin-top:14px">Logros ${nb}/${bd.length}</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${bd.map(([i,n,o])=>`<span style="padding:6px 10px;border-radius:99px;font-size:.85rem;border:1px solid var(--ln);${o?'background:var(--go);color:#3a2a00;font-weight:600':'opacity:.5'}">${i} ${n}</span>`).join('')}</div>${dw&&ts.length?'<button class="btn" data-a="csv">⬇️ Descargar mis tiempos (CSV)</button>':''}</div>`;
+  return `${pcard(d)}${mcard(d)}<div class="tip"><b>Cómo se usa:</b> después de cada competencia o entrenamiento, escoge la prueba y escribe tu tiempo en minutos, segundos y centésimas (1:05.32 son 1 min, 5 s, 32 cent.).</div>
+  <div class="card"><h2>${et?'Editar tiempo ✏️':S.dr?'Registrar el tiempo del cronómetro':'Registrar un tiempo'}</h2>
+  <div class="row"><div><label>Estilo</label><select id="es">${opts(ES,fv.es)}</select></div><div><label>Distancia</label><select id="di">${opts(DS,fv.di)}</select></div></div>
+  <div class="row"><div><label>Piscina</label><select id="pi">${opts(PS,fv.pi)}</select></div><div><label>Fecha</label><input type="date" id="fe" value="${fv.fe}"></div></div>
+  <label>Tiempo (min · seg · cent)</label><div class="tm"><input id="mm" value="${fv.mm}" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Minutos"><b>:</b><input id="ss" value="${fv.ss}" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Segundos"><b>.</b><input id="cc" value="${fv.cc}" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Centésimas"></div>
+  <label>Competencia o entrenamiento (opcional)</label><input id="lg" value="${esc(fv.lg)}" placeholder="Ej: Torneo Nacional"><label>Parciales (opcional, separados por coma)</label><input id="sp" value="${esc(fv.sp)}" placeholder="Ej: 28.10, 59.30"><button class="btn" data-a="addt">${et?'Actualizar tiempo':'Guardar tiempo'}</button>${et||S.dr?'<button class="btn" style="background:var(--mu)" data-a="cancel">Cancelar</button>':''}</div>
+  <div class="card"><h2>Mis mejores marcas ⭐</h2>${keys.length?keys.map(k=>`<div class="item"><div><b>${esc(k)}</b><div class="sub">${fdate(b[k].d)}</div></div><div class="t">${fmt(b[k].ms)}</div></div>`).join(''):'<div class="empty">Cuando guardes tiempos, tus mejores marcas aparecerán aquí.</div>'}</div>
+  <div class="card"><h2>Mi progreso 📈</h2><label>Prueba</label><select data-s="k">${opts(keys,S.k)}</select>${g}${note}${gh}</div>
+  <div class="card"><h2>Historial</h2><label>Filtrar</label><select data-s="f"><option value="">Todas</option>${opts(keys,S.f)}</select>
+  ${li.length?li.map(t=>`<div class="item"><div><b>${esc(K(t))}</b>${t.ms===b[K(t)].ms&&ts.filter(x=>K(x)===K(t)).length>1?'<span class="pb">MEJOR</span>':''}<div class="sub">${fdate(t.d)}${t.m?' · '+esc(t.m):''}</div>${(t.sp||[]).length?`<div class="sub">Parciales: ${t.sp.map(fmt).join(' · ')}</div>`:''}</div><div style="display:flex;align-items:center"><span class="t">${fmt(t.ms)}</span><button class="x" style="color:var(--ac)" aria-label="Editar" data-a="edt" data-v="${esc(t.id)}">✏️</button><button class="x" aria-label="Borrar" data-a="delt" data-v="${esc(t.id)}">×</button></div></div>`).join(''):'<div class="empty">Sin tiempos todavía.</div>'}</div>${res}`;
+}
+
+function vC(d){
+  const y=S.mo.getFullYear(),m=S.mo.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,td=iso(new Date());
+  const cs=circle().flatMap(u=>L(all[u],'comps').map(c=>({...c,u})));
+  const pre=iso(new Date(y,m,1)).slice(0,7),ev=new Set(cs.filter(c=>c.d.slice(0,7)===pre).map(c=>+c.d.slice(8)));
+  const up=cs.filter(c=>c.d>=td).sort((a,b)=>a.d<b.d?-1:1);
+  return `<div class="tip"><b>Cómo se usa:</b> agrega tus competencias y verás los días marcados en azul. También aparecen las de tus amigos y grupos. Toca 🔔 para guardar un recordatorio en el calendario de tu teléfono (te avisa un día antes).</div>
+  <div class="card"><div class="ch"><button data-a="mo" data-v="-1" aria-label="Mes anterior">‹</button><h2 style="margin:0;text-transform:capitalize">${S.mo.toLocaleDateString('es',{month:'long',year:'numeric'})}</h2><button data-a="mo" data-v="1" aria-label="Mes siguiente">›</button></div>
+  <div class="cal">${'LMXJVSD'.split('').map(c=>`<i>${c}</i>`).join('')}${Array(off).fill('<b></b>').join('')}${Array.from({length:n},(_,i)=>`<b class="${ev.has(i+1)?'ev':''} ${pre+'-'+String(i+1).padStart(2,'0')===td?'td':''}">${i+1}</b>`).join('')}</div></div>
+  <div class="card"><h2>Nueva competencia</h2><label>Nombre</label><input id="cn" placeholder="Ej: Campeonato Nacional">
+  <div class="row"><div><label>Fecha</label><input type="date" id="cf"></div><div><label>Ciudad</label><input id="cl" placeholder="Ciudad"></div></div><button class="btn" data-a="addc">Agregar al calendario</button></div>
+  <div class="card"><h2>Próximas competencias</h2>${up.length?up.map(c=>`<div class="item"><div><b>${esc(c.n)}</b><div class="sub">${fdate(c.d)}${c.c?' · '+esc(c.c):''}${c.u!==me?' · con '+nm(c.u):''}</div></div><div style="display:flex;align-items:center"><span class="dd">${dl(c.d)}</span>${dw?`<button class="x" style="color:var(--ac)" aria-label="Recordatorio" data-a="ics" data-v="${esc(c.id)}">🔔</button>`:''}${c.u===me?`<button class="x" aria-label="Borrar" data-a="delc" data-v="${esc(c.id)}">×</button>`:''}</div></div>`).join(''):'<div class="empty">No hay competencias próximas.</div>'}</div>`;
+}
+
+function vA(d){
+  const mine=L(d,'friends'),fs=mine.filter(mutual),pend=mine.filter(u=>!mutual(u)&&all[u]);
+  const inc=Object.keys(all).filter(u=>u!==me&&L(all[u],'friends').includes(me)&&!mine.includes(u));
+  const mg=L(d,'groups').filter(g=>grp[g]),row=(u,b)=>`<div class="item"><span><b>${nm(u)}</b> <span class="sub">@${esc((all[u]||{}).username)}</span></span>${b}</div>`;
+  const mem=S.sc==='fr'?[me,...fs]:S.sc==='all'?Object.keys(all):Object.keys(all).filter(u=>L(all[u],'groups').includes(S.sc));
+  if(S.sc!=='fr'&&S.sc!=='all'&&!mg.includes(S.sc))S.sc='fr';
+  const rks=[...new Set(mem.flatMap(u=>L(all[u],'times').map(K)))].sort();if(!rks.includes(S.rk))S.rk=rks[0]||'';
+  const rk=mem.map(u=>({u,b:best(u,S.rk)})).filter(r=>r.b!=null).sort((a,b)=>a.b-b.b),md=['🥇','🥈','🥉'];
+  const wsd=mon(new Date()),wr=mem.map(u=>({u,v:wkDist(u,wsd)})).sort((a,b)=>b.v-a.v);
+  const wlc=`<div class="card"><h2>Clasificación de la semana 🏊</h2>${wr.some(r=>r.v)?wr.map((r,i)=>`<div class="item ${r.u===me?'me':''}"><div style="display:flex;align-items:center;gap:6px"><span class="medal">${md[i]||i+1}</span><b>${nm(r.u)}${r.u===me?' (tú)':''}</b></div><span class="t">${(r.v/1000).toFixed(2)} km</span></div>`).join(''):'<div class="empty">Nadie ha registrado distancia esta semana. ¡Sé el primero!</div>'}</div>`;
+  let co='';if(d.coach){if(mg.length&&!mg.includes(S.cg))S.cg=mg[0];const ms=Object.keys(all).filter(u=>L(all[u],'groups').includes(S.cg));co=`<div class="card"><h2>🧑‍🏫 Panel de entrenador</h2>${mg.length?`<label>Grupo</label><select data-s="cg">${mg.map(g=>`<option value="${esc(g)}"${S.cg===g?' selected':''}>${esc(grp[g].name)}</option>`).join('')}</select>${ms.map(u=>{const ts=L(all[u],'times').slice().sort((x,y)=>x.d<y.d?1:-1),nx=L(all[u],'comps').filter(c=>c.d>=iso(new Date())).sort((x,y)=>x.d<y.d?-1:1)[0];return `<div class="item"><div><b>${nm(u)}</b><div class="sub">${ts.length} tiempos · último: ${ts[0]?fdate(ts[0].d):'sin registros'}${nx?' · compite: '+esc(nx.n)+' ('+dl(nx.d)+')':''}</div></div></div>`}).join('')}`:'<div class="empty">Crea o únete a un grupo para ver a tu equipo.</div>'}</div>`}
+  return `<div class="tip"><b>Cómo se usa:</b> intercambia tarjetas con tus amigos (arriba) y aparecerán en tu ranking. Para un equipo, crea un grupo y comparte su código.</div>
+  <div class="card"><h2>Mi usuario 👤</h2><label>Nombre</label><input id="nm" maxlength="30" value="${esc(d.name||'')}" placeholder="Tu nombre"><label>Club (opcional)</label><input id="cb" maxlength="40" value="${esc(d.club||'')}" placeholder="Ej: Club Delfines"><div class="sub" style="margin-top:6px">Tu usuario: <b>@${esc(d.username)}</b></div><button class="mini" style="margin-top:8px" data-a="coach">${d.coach?'✅ Modo entrenador activado':'🧑‍🏫 Activar modo entrenador'}</button></div>
+  ${window.OFFLINE?`<div class="card"><h2>Compartir con amigos 📤</h2><div class="sub">Descarga tu tarjeta y envíasela por WhatsApp. Importa la tarjeta de un amigo para verlo en tu ranking (vuelve a importarla para actualizar sus tiempos).</div><button class="btn" data-a="exp">Descargar mi tarjeta</button><label>Importar la tarjeta de un amigo</label><input type="file" id="imp" accept=".json,application/json"></div>`:''}<div class="card"><h2>Amigos 🤝</h2><label>Buscar amigo por usuario</label><div class="row"><input id="fq" placeholder="@usuario" autocapitalize="none"><button class="mini" data-a="addf">Agregar</button></div>
+  ${inc.length?'<label>Quieren ser tus amigos</label>'+inc.map(u=>row(u,`<button class="mini" data-a="accf" data-v="${esc(u)}">Aceptar</button>`)).join(''):''}
+  ${fs.map(u=>row(u,`<button class="x" aria-label="Quitar" data-a="delf" data-v="${esc(u)}">×</button>`)).join('')}
+  ${pend.map(u=>row(u,`<span class="sub">esperando respuesta <button class="x" aria-label="Cancelar" data-a="delf" data-v="${esc(u)}">×</button></span>`)).join('')}
+  ${fs.length||pend.length||inc.length?'':'<div class="empty">Aún no tienes amigos. ¡Agrega el primero!</div>'}</div>
+  <div class="card"><h2>Grupos 🏊‍♂️</h2><label>Unirte con un código</label><div class="row"><input id="gq" placeholder="Código"><button class="mini" data-a="joing">Unirme</button></div>
+  <label>Crear un grupo</label><div class="row"><input id="gm" placeholder="Nombre del grupo"><button class="mini" data-a="newg">Crear</button></div>
+  ${mg.map(g=>`<div class="item"><div><b>${esc(grp[g].name)}</b><div class="sub">Código: <b>${esc(g)}</b> · ${Object.keys(all).filter(u=>L(all[u],'groups').includes(g)).length} integrantes</div></div><button class="x" aria-label="Salir" data-a="leaveg" data-v="${esc(g)}">×</button></div>`).join('')}</div>
+  <div class="card"><h2>Ranking 🏆</h2><label>Comparar con</label><select data-s="sc"><option value="fr"${S.sc==='fr'?' selected':''}>Mis amigos</option><option value="all"${S.sc==='all'?' selected':''}>Todos</option>${mg.map(g=>`<option value="${esc(g)}"${S.sc===g?' selected':''}>Grupo: ${esc(grp[g].name)}</option>`).join('')}</select>
+  <label>Prueba</label><select data-s="rk">${opts(rks,S.rk)}</select>
+  ${rk.length?rk.map((r,i)=>`<div class="item ${r.u===me?'me':''}"><div style="display:flex;align-items:center;gap:6px"><span class="medal">${md[i]||i+1}</span><div><b>${nm(r.u)}${r.u===me?' (tú)':''}</b>${(all[r.u]||{}).club?`<div class="sub">${esc(all[r.u].club)}</div>`:''}</div></div><span class="t">${fmt(r.b)}</span></div>`).join(''):'<div class="empty">Todavía no hay tiempos para comparar en esta prueba.</div>'}</div>${wlc}${co}`;
+}
+
+function vP(d){
+  const ph=circle().flatMap(u=>L(all[u],'media').map(m=>({...m,u})).concat(L(all[u],'acts').filter(a=>a.ph).map(a=>({mid:a.id,id:a.ph,v:false,t:a.t,d:a.d,u,act:1})))).sort((a,b)=>a.d<b.d?1:-1);
+  return `<div class="tip"><b>Cómo se usa:</b> toca “Elegir archivo”, escoge una foto o video de la competencia y toca Subir. Tus amigos y compañeros de grupo también ven lo que subes.</div>
+  <div class="card"><h2>Galería de competencias 📸</h2>${as?`<label>Competencia (opcional)</label><input id="fc" placeholder="Ej: Torneo Nacional"><label>Foto (esta versión no guarda videos)</label><input type="file" id="fi" accept="image/*"><button class="btn" data-a="addm">Subir</button>`:'<div class="sub">Para subir archivos necesitas permiso de colaborador en este enlace.</div>'}</div>
+  <div class="card"><h2>Fotos de mi gente</h2>${ph.length?`<div class="gal">${ph.map(m=>`<figure>${m.v?`<video src="${esc(bsrc(m.id))}" controls preload="metadata"></video>`:`<img src="${esc(bsrc(m.id))}" alt="Foto de competencia" loading="lazy">`}<figcaption>${esc(m.t||'Sin título')} · ${nm(m.u)}${m.u===me?` <button class="x" style="font-size:1rem;padding:0 4px" aria-label="Borrar" data-a="${m.act?'dela':'delm'}" data-v="${esc(m.mid)}">×</button>`:''}</figcaption>${rxh(m.mid)}</figure>`).join('')}</div>`:'<div class="empty">Aún no hay fotos. ¡Sube la primera!</div>'}</div>`;
+}
+
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.s){S[t.dataset.s]=t.value;render(true)}
+  else if(t.id==='nm'){save({name:t.value.trim().slice(0,30)})}
+  else if(t.id==='cb'){save({club:t.value.trim().slice(0,40)})}
+  else if(t.id==='imp'&&t.files[0]){importCard(t.files[0])}});
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v,d=D(),val=id=>($('#'+id)||{}).value||'';
+  if(a==='tab'){S.tab=v;render(true);scrollTo(0,0)}
+  else if(a==='mo'){S.mo=new Date(S.mo.getFullYear(),S.mo.getMonth()+ +v,1);render(true)}
+  else if(a==='user'){const n=val('gn').trim(),h=val('gu').replace('@','').trim().toLowerCase();
+    if(!n)return say('Escribe tu nombre.');if(!/^[a-z0-9_]{3,20}$/.test(h))return say('El usuario lleva de 3 a 20 letras, números o _');
+    if(Object.keys(all).some(u=>u!==me&&all[u].uname===h))return say('Ese usuario ya está ocupado. Prueba otro.');if(!val('gs'))return say('Elige tu género.');const yy=+val('gy');if(!(yy>=1930&&yy<=new Date().getFullYear()-4))return say('Escribe tu año de nacimiento con 4 cifras, ej. 2012');
+    await save({name:n,username:h,uname:h,by:yy,sx:val('gs'),club:val('gc').trim().slice(0,40),times:L(d,'times'),media:L(d,'media'),friends:L(d,'friends'),groups:L(d,'groups'),comps:L(d,'comps')})}
+  else if(a==='addt'){const ms=((+val('mm')||0)*6000+(+val('ss')||0)*100+(+val('cc')||0))*10;if(!ms||!val('fe'))return say('Falta la fecha o el tiempo.');
+    const ev=val('di')+' '+val('es'),cr=val('pi'),pr=L(d,'times').filter(x=>x.id!==S.ed&&x.ev===ev&&x.cr===cr),pb=pr.length&&pr.every(x=>ms<x.ms);
+    S.k=ev+' · '+cr;const nt={id:S.ed||uid(),ev,cr,ms,d:val('fe'),m:val('lg').trim(),sp:val('sp').split(/[,;]/).map(s=>pt(s)).filter(Boolean)},ed=S.ed;S.ed='';S.dr=null;await save({times:ed?L(d,'times').map(x=>x.id===ed?nt:x):[...L(d,'times'),nt]});say(ed?'Tiempo actualizado ✅':pb?'🎉 ¡Nuevo récord personal!':'¡Tiempo guardado!')}
+  else if(a==='delt')await save({times:L(d,'times').filter(x=>x.id!==v)});
+  else if(a==='adda'){const dist=Math.round(+val('ad'))||0,min=parseFloat(String(val('am')).replace(',','.'))||0,f=($('#ap')||{}).files?.[0];
+    if(!dist&&!min&&!f)return say('Pon la distancia, la duración o una foto.');let ph='';
+    if(f){if(!as)return say('Necesitas permiso para subir fotos.');t.disabled=true;t.textContent='Subiendo…';try{ph=(await as.upload(f)).id}catch(x){say('No se pudo subir la foto.');render(true);return}}
+    S.tab='t';await save({acts:[...L(d,'acts'),{id:uid(),d:iso(new Date()),t:val('at').trim()||(dist?'Entrenamiento de '+dist+' m':'Foto'),dist,ms:Math.round(min*60000),es:val('ae'),fx:+val('af'),n:val('an').trim(),ph}]});say('¡Publicado! 👏');scrollTo(0,0)}
+  else if(a==='dela')await save({acts:L(d,'acts').filter(x=>x.id!==v)});
+  else if(a==='setsx'){await save({sx:val('sxs')});say('Género guardado')}
+  else if(a==='setby'){const y=+val('by');if(!(y>=1930&&y<=new Date().getFullYear()-4))return say('Escribe tu año con 4 cifras, ej. 2012');await save({by:y});say('Categoría: '+catg(y))}
+  else if(a==='nw'){newsLoad(true)}
+  else if(a==='edt'){S.ed=v;S.dr=null;render(true);scrollTo(0,0)}
+  else if(a==='cancel'){S.ed='';S.dr=null;render(true)}
+  else if(a==='coach')await save({coach:!d.coach});
+  else if(a==='ics'){const c=circle().flatMap(u=>L(all[u],'comps')).find(x=>x.id===v);if(!c)return;try{await dw.save({filename:'competencia.ics',data:ics(c)});say('Ábrelo para guardar el recordatorio 🔔')}catch(x){say('No se guardó el archivo.')}}
+  else if(a==='rx'){const e=t.dataset.e,cur=((rx[me]||{}).items||{})[v]||{};await rset(v,{e:cur.e===e?'':e})}
+  else if(a==='cmt'){const c=val('c_'+v).trim().slice(0,80);if(!c)return;await rset(v,{c});say('Comentario enviado')}
+  else if(a==='exp'){const cd={v:1,doc:{...d,media:L(d,'media').slice(-6)},groups:Object.fromEntries(L(d,'groups').filter(g=>grp[g]).map(g=>[g,grp[g]]))};await dw.save({filename:'tarjeta-'+(d.username||'swim')+'.json',data:JSON.stringify(cd)});say('Envía este archivo a tus amigos 📤')}
+  else if(a==='goal'){const ms=pt(val('gt'));if(!ms)return say('Escríbela así: 1:02.00 o 28.45');await save({goals:{...(d.goals||{}),[S.k]:ms}});say('🎯 Meta fijada')}
+  else if(a==='csv'){const rows=[['Prueba','Piscina','Tiempo','Fecha','Competencia'],...L(d,'times').slice().sort((x,y)=>x.d<y.d?-1:1).map(t=>[t.ev,t.cr,fmt(t.ms),t.d,t.m||''])];
+    try{await dw.save({filename:'mis-tiempos.csv',data:rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')})}catch(x){say('No se guardó el archivo.')}}
+  else if(a==='addc'){if(!val('cn').trim()||!val('cf'))return say('Falta el nombre o la fecha.');await save({comps:[...L(d,'comps'),{id:uid(),n:val('cn').trim(),d:val('cf'),c:val('cl').trim()}]});say('Competencia agregada 📅')}
+  else if(a==='delc')await save({comps:L(d,'comps').filter(x=>x.id!==v)});
+  else if(a==='addf'){const n=val('fq').replace('@','').trim().toLowerCase(),u=Object.keys(all).find(k=>all[k].uname===n);
+    if(!n)return;if(!u)return say('No encontré a @'+n);if(u===me)return say('Ese eres tú 😄');await save({friends:[...new Set([...L(d,'friends'),u])]});say('Solicitud enviada. Cuando acepte, serán amigos.')}
+  else if(a==='accf'){await save({friends:[...new Set([...L(d,'friends'),v])]});say('¡Amigo agregado!')}
+  else if(a==='delf')await save({friends:L(d,'friends').filter(x=>x!==v)});
+  else if(a==='newg'){const n=val('gm').trim().slice(0,30);if(!n)return say('Escribe un nombre para el grupo.');const g=uid().toUpperCase();
+    try{await db.doc('groups/'+g.toLowerCase()).set({name:n,owner:me})}catch(x){return say('No se pudo crear el grupo.')}await save({groups:[...L(d,'groups'),g.toLowerCase()]});say('Grupo creado. Comparte el código '+g)}
+  else if(a==='joing'){const g=val('gq').trim().toLowerCase();if(!grp[g])return say('No encontré ese grupo.');await save({groups:[...new Set([...L(d,'groups'),g])]});say('¡Te uniste al grupo!')}
+  else if(a==='leaveg')await save({groups:L(d,'groups').filter(x=>x!==v)});
+  else if(a==='addm'){const f=($('#fi')||{}).files?.[0];if(!f)return say('Elige un archivo primero.');t.disabled=true;t.textContent='Subiendo…';
+    try{const r=await as.upload(f);await save({media:[...L(d,'media'),{mid:uid(),id:r.id,v:f.type.startsWith('video'),t:val('fc').trim(),d:iso(new Date())}]});say('¡Subido!')}catch(x){say('No se pudo subir (en esta versión solo fotos y con espacio limitado).');render(true)}}
+  else if(a==='delm')await save({media:L(d,'media').filter(x=>x.mid!==v)});
+});
+
+(async()=>{
+  const msg=t=>{$('#v').innerHTML='<div class="empty">'+t+'</div>'};
+  try{
+    if(typeof claude==='undefined')return msg('Abre esta app desde Claude para usarla.');
+    const u=await claude.use('user');db=await claude.use('db');as=await claude.use('assets');dw=await claude.use('downloads');me=u&&await u.id();
+    if(!db||!me)return msg('Inicia sesión en Claude para usar SwimTrack.');
+    let n=0,tm=setTimeout(()=>{if(!ready)msg('No se pudo conectar todavía. Revisa tu internet.')},10000);
+    const ok=()=>{if(++n===3){ready=true;clearTimeout(tm);render(true)}};let f1=0,f2=0,f3=0;
+    db.collection('swimmers').onSnapshot(s=>{all={};s.docs.forEach(x=>all[x.id]=x.data()||{});if(!f1){f1=1;ok()}else render()},()=>msg('Error al cargar datos.'));
+    db.collection('groups').onSnapshot(s=>{grp={};s.docs.forEach(x=>grp[x.id]=x.data()||{});if(!f2){f2=1;ok()}else render()},()=>msg('Error al cargar grupos.'));
+    db.collection('reacts').onSnapshot(s=>{rx={};s.docs.forEach(x=>rx[x.id]=x.data()||{});if(!f3){f3=1;ok()}else render()},()=>msg('Error al cargar reacciones.'));
+  }catch(x){msg('No se pudo iniciar la aplicación.')}
+})();
+</script></body></html>
