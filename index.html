@@ -10,13 +10,13 @@
 :root[data-theme=dark]{--bg:#071b2b;--sf:#0e2e47;--ink:#e8f4fa;--mu:#8fb0c4;--ln:#1c4766;--bl:#5ab0f0;--ac:#4aa8ec}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Outfit,system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:14px 14px calc(92px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom,0px))}
 header{border-radius:20px;padding:18px;margin-bottom:14px;color:#fff;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(255,255,255,.2) 34px 36px),linear-gradient(135deg,#0a3d75,#12b5cb)}
 header h1{margin:0;font-size:1.6rem;font-weight:800}header p{margin:2px 0 0;opacity:.9}
 #nx{margin-top:12px;background:rgba(255,255,255,.2);border-radius:12px;padding:9px 12px;font-weight:600}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;background:var(--sf);border-bottom:1px solid var(--ln);z-index:11}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:12}
 nav button{flex:1;border:0;background:none;color:var(--mu);font:600 .74rem Outfit,sans-serif;padding:9px 2px;cursor:pointer}
-nav button span{display:block;font-size:1.3rem}nav button.on{color:var(--bl);box-shadow:inset 0 3px 0 var(--aq)}
+nav button span{display:block;font-size:1.3rem}nav button.on{color:var(--bl);box-shadow:inset 0 -3px 0 var(--aq)}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
 h2{font-size:1.15rem;margin:0 0 8px}
 label{display:block;font-size:.85rem;color:var(--mu);margin:8px 0 3px}
@@ -49,40 +49,57 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 .card.fd{padding:0;overflow:hidden}.fh{display:flex;gap:10px;align-items:center;padding:12px 14px 4px}.av{width:40px;height:40px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
 .ft{font-size:1.15rem;font-weight:800;padding:4px 14px}.fs{display:flex;gap:20px;padding:8px 14px 10px}.fs div{font-size:1.25rem;font-weight:800}.fs small{display:block;font-weight:400;font-size:.72rem;color:var(--mu)}
 .fp{width:100%;max-height:340px;object-fit:cover;display:block}.fx{padding:6px 14px 12px}.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bl)}
-nav button[data-v=r] span{background:var(--bl);color:#fff;border-radius:50%;width:40px;height:40px;line-height:40px;margin:-16px auto 0;box-shadow:0 2px 8px rgba(0,0,0,.3)}nav button[data-v=r].on{box-shadow:none}
+nav button[data-v=r] span{background:var(--bl);color:#fff;border-radius:50%;width:40px;height:40px;line-height:40px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,.3)}nav button[data-v=r].on{box-shadow:none}
 .by{text-align:center;color:var(--mu);font-size:.8rem;margin-top:16px}
 .rx{display:flex;gap:4px;margin-top:4px}.rx button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:99px;padding:3px 8px;cursor:pointer;font:inherit;font-size:.85rem}.rx button.on{background:var(--go);color:#3a2a00;border-color:var(--go)}
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%;text-align:center}
+#auth{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#auth[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 #gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#gate[hidden]{display:none}
 .gb{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px;width:100%;max-width:400px}
 </style></head><body>
+<nav id="nav"></nav>
 <div class="wrap">
 <header><h1 id="hn">🏊 SwimTrack</h1><p id="hs">Natación · tiempos, calendario y amigos</p><div id="nx"></div></header>
 <main id="v"><div class="empty">Conectando…</div></main>
 <footer class="by">Creada por Pablo Caro López · 2026<br>Todos los derechos reservados</footer>
 </div>
-<nav id="nav"></nav><div id="toast"></div>
+<div id="toast"></div>
+<div id="auth" hidden><div class="gb"><h2>SwimTrack 🏊</h2><div id="au_f"><p class="sub">Entra o crea tu cuenta para guardar tus tiempos y ver a tus amigos.</p>
+<label for="au_e">Correo</label><input id="au_e" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"><label for="au_p">Contraseña (mínimo 6)</label><input id="au_p" type="password" autocomplete="current-password">
+<button class="btn" id="au_in">Entrar</button><button class="btn" id="au_up" style="background:var(--aq);color:#042233">Crear cuenta</button></div><p class="sub" id="au_m" style="margin-top:10px"></p></div></div>
+
 <div id="gate" hidden><div class="gb"><h2>¡Bienvenido a SwimTrack! 🏊</h2>
 <p class="sub">Crea tu perfil. Tu usuario es como te encuentran tus amigos (por ejemplo @pablo_nada).</p>
 <label for="gn">Tu nombre</label><input id="gn" maxlength="30" placeholder="Ej: Pablo">
 <label for="gu">Tu usuario</label><input id="gu" maxlength="21" placeholder="@usuario" autocapitalize="none"><label for="gs">Género</label><select id="gs"><option value="">Elige…</option><option value="M">Masculino</option><option value="F">Femenino</option></select><label for="gy">Año de nacimiento</label><input id="gy" inputmode="numeric" maxlength="4" placeholder="Ej: 2012"><label for="gc">Club (opcional)</label><input id="gc" maxlength="40" placeholder="Ej: Club Delfines">
 <button class="btn" data-a="user">Empezar</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* SwimTrack versión independiente · © 2026 Pablo Caro López. Todos los derechos reservados. */
-window.OFFLINE=true;
-(()=>{const KEY='swimtrack-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const ls=new Map(),put=()=>localStorage.setItem(KEY,JSON.stringify(st));
-const snap=c=>({docs:Object.keys(st[c]||{}).map(id=>({id,exists:true,data:()=>st[c][id]}))});
-const fire=c=>(ls.get(c)||[]).forEach(f=>f(snap(c)));
-const doc=p=>{const[c,id]=p.split('/');return{set:async d=>{(st[c]=st[c]||{})[id]=JSON.parse(JSON.stringify(d));put();fire(c)}}};
-const col=c=>({onSnapshot(n){const a=ls.get(c)||[];a.push(n);ls.set(c,a);setTimeout(()=>n(snap(c)),0);return()=>{}}});
+/* SwimTrack + Supabase · © 2026 Pablo Caro López. Creada por Pablo Caro López. Todos los derechos reservados. */
+/* ====== CONFIGURACIÓN: pega aquí los datos de tu proyecto de Supabase (Project Settings → API) ====== */
+const SUPABASE_URL='https://TU-PROYECTO.supabase.co';
+const SUPABASE_KEY='TU_CLAVE_ANON_PUBLICA';
+/* ================================================================================================= */
+(()=>{
+const box=document.getElementById('auth'),$a=id=>document.getElementById(id),say=t=>{$a('au_m').textContent=t};
+if(SUPABASE_URL.includes('TU-PROYECTO')||SUPABASE_KEY.includes('TU_CLAVE')){box.hidden=false;$a('au_f').hidden=true;say('Falta configurar Supabase: abre index.html y pega tu URL y tu clave pública al inicio del archivo (mira el README).');window.claude={use:async()=>new Promise(()=>{})};return}
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let uid,res;const uidP=new Promise(r=>res=r);
+const enter=u=>{uid=u.id;box.hidden=true;res(uid);const b=document.createElement('button');b.textContent='Cerrar sesión';b.style.cssText='margin-top:8px;border:1px solid var(--ln);background:none;color:var(--mu);border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit';b.onclick=async()=>{await sb.auth.signOut();location.reload()};const f=document.querySelector('.by');if(f)f.appendChild(document.createElement('br')),f.appendChild(b)};
+const err=e=>/Invalid login/i.test(e.message)?'Correo o contraseña incorrectos.':/already registered/i.test(e.message)?'Ese correo ya tiene cuenta. Pulsa Entrar.':/at least/i.test(e.message)?'La contraseña debe tener al menos 6 caracteres.':e.message;
+$a('au_in').onclick=async()=>{say('');const{data,error}=await sb.auth.signInWithPassword({email:$a('au_e').value.trim(),password:$a('au_p').value});error?say(err(error)):enter(data.user)};
+$a('au_up').onclick=async()=>{say('');const{data,error}=await sb.auth.signUp({email:$a('au_e').value.trim(),password:$a('au_p').value});if(error)return say(err(error));data.session?enter(data.user):say('Cuenta creada. Revisa tu correo para confirmarla y luego pulsa Entrar.')};
+sb.auth.getSession().then(({data})=>data.session?enter(data.session.user):box.hidden=false);
+const doc=p=>{const[c,id]=p.split('/');return{set:async d=>{const{error}=await sb.from('docs').upsert({collection:c,id,data:d,owner:uid,updated_at:new Date().toISOString()});if(error)throw error}}};
+const col=c=>({onSnapshot(cb,eh){const run=async()=>{const{data,error}=await sb.from('docs').select('id,data').eq('collection',c);if(error){eh&&eh(error);return}cb({docs:data.map(r=>({id:r.id,exists:true,data:()=>r.data}))})};run();let t;
+  sb.channel('c-'+c).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'collection=eq.'+c},()=>{clearTimeout(t);t=setTimeout(run,400)}).subscribe();setInterval(run,30000);return()=>{}}});
 const MT={ics:'text/calendar',csv:'text/csv',json:'application/json'};
-const caps={user:{id:async()=>'me'},db:{doc,collection:col},
-assets:{upload:async f=>{if(!f.type.startsWith('image/'))throw new Error('solo fotos');const im=await createImageBitmap(f),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return{id:c.toDataURL('image/jpeg',.7)}}},
-downloads:{save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:MT[filename.split('.').pop()]||'text/plain'}));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}}};
-window.__st={get:()=>st,put,fire};
-window.claude={use:async n=>caps[n]||null};
+const assets={upload:async f=>{if(f.size>20*1048576)throw new Error('max 20 MB');let b=f,ext=(f.name.split('.').pop()||'bin').toLowerCase();
+  if(f.type.startsWith('image/')){const im=await createImageBitmap(f),k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));ext='jpg'}
+  const path=uid+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,6)+'.'+ext,{error}=await sb.storage.from('fotos').upload(path,b,{contentType:b.type||f.type});if(error)throw error;
+  return{id:sb.storage.from('fotos').getPublicUrl(path).data.publicUrl}}};
+const downloads={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:MT[filename.split('.').pop()]||'text/plain'}));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}};
+window.claude={use:async n=>({user:{id:async()=>uidP},db:{doc,collection:col},assets,downloads})[n]||null};
 })();
 </script>
 <script>
@@ -103,7 +120,7 @@ const ics=c=>{const f=s=>s.replace(/-/g,''),nx=new Date(c.d+'T00:00:00');nx.setD
 const rxs=mid=>Object.keys(rx).map(u=>({u,...(((rx[u]||{}).items||{})[mid]||{})})).filter(r=>r.e||r.c);
 async function rset(mid,p){const it={...((rx[me]||{}).items||{})},n={...(it[mid]||{}),...p};if(!n.e&&!n.c)delete it[mid];else it[mid]=n;try{await db.doc('reacts/'+me).set({items:it})}catch(e){say('No se pudo guardar.')}render(true)}
 const rxh=mid=>{const rs=rxs(mid),mi=rs.find(r=>r.u===me)||{};return `<div class="rx">${['🔥','👏','❤️'].map(e=>`<button class="${mi.e===e?'on':''}" data-a="rx" data-v="${esc(mid)}" data-e="${e}">${e} ${rs.filter(r=>r.e===e).length||''}</button>`).join('')}</div>${rs.filter(r=>r.c).slice(-3).map(r=>`<div class="sub"><b>${nm(r.u)}:</b> ${esc(r.c)}</div>`).join('')}<div class="row" style="margin-top:4px"><input id="c_${esc(mid)}" maxlength="80" placeholder="Comentar…" style="padding:6px"><button class="mini" data-a="cmt" data-v="${esc(mid)}">➤</button></div>`};
-const bsrc=id=>String(id).startsWith('data:')?id:'/_blob/'+id;
+const bsrc=id=>/^(data:|https?:)/.test(String(id))?id:'/_blob/'+id;
 const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const wkDist=(u,f)=>L(all[u],'acts').filter(a=>a.d>=iso(f)).reduce((s,a)=>s+(a.dist||0),0);
 const pace=(ms,m)=>fmt(ms/m*100);
@@ -133,10 +150,6 @@ function vR(d){return `<div class="tip"><b>Cómo se usa:</b> al terminar de nada
  <div class="row"><div><label>Distancia (metros)</label><input id="ad" inputmode="numeric" placeholder="2000"></div><div><label>Duración (minutos)</label><input id="am" inputmode="decimal" placeholder="45"></div></div>
  <div class="row"><div><label>Estilo</label><select id="ae"><option>Mixto</option>${opts(ES)}</select></div><div><label>Esfuerzo</label><select id="af"><option value="1">😌 Suave</option><option value="2" selected>🙂 Normal</option><option value="3">😅 Fuerte</option><option value="4">🥵 Muy fuerte</option><option value="5">💀 Máximo</option></select></div></div>
  <label>Notas (opcional)</label><input id="an" maxlength="120" placeholder="¿Cómo te sentiste?"><label>Foto (opcional)</label><input type="file" id="ap" accept="image/*"><button class="btn" data-a="adda">Publicar</button></div>`}
-async function importCard(f){try{const c=JSON.parse(await f.text()),dd=c.doc;if(!dd||!dd.uname||dd.uname===(D().uname))throw 0;const id='p_'+dd.uname,st=__st.get();
-  st.swimmers=st.swimmers||{};st.swimmers[id]={...dd,friends:[me],coach:false,media:L(dd,'media').slice(-6)};st.groups=st.groups||{};
-  Object.entries(c.groups||{}).forEach(([g,v])=>{st.groups[g]={name:String((v||{}).name||'Grupo').slice(0,30)}});
-  const m=st.swimmers[me]||{};m.friends=[...new Set([...L(m,'friends'),id])];st.swimmers[me]=m;__st.put();__st.fire('swimmers');__st.fire('groups');say('¡Amigo agregado! 🤝')}catch(e){say('Ese archivo no es una tarjeta válida o no hay espacio.')}if($('#imp'))$('#imp').value=''}
 function badges(d){const ts=L(d,'times'),fr=L(d,'friends').filter(mutual).length,g=d.goals||{},by={};let rec=0;
   ts.slice().sort((a,b)=>a.d<b.d?-1:1).forEach(t=>{const k=K(t);if(by[k]!=null&&t.ms<by[k])rec++;if(by[k]==null||t.ms<by[k])by[k]=t.ms});
   const hit=Object.keys(g).filter(k=>by[k]!=null&&by[k]<=g[k]).length;
@@ -305,9 +318,9 @@ function vA(d){
   const wsd=mon(new Date()),wr=mem.map(u=>({u,v:wkDist(u,wsd)})).sort((a,b)=>b.v-a.v);
   const wlc=`<div class="card"><h2>Clasificación de la semana 🏊</h2>${wr.some(r=>r.v)?wr.map((r,i)=>`<div class="item ${r.u===me?'me':''}"><div style="display:flex;align-items:center;gap:6px"><span class="medal">${md[i]||i+1}</span><b>${nm(r.u)}${r.u===me?' (tú)':''}</b></div><span class="t">${(r.v/1000).toFixed(2)} km</span></div>`).join(''):'<div class="empty">Nadie ha registrado distancia esta semana. ¡Sé el primero!</div>'}</div>`;
   let co='';if(d.coach){if(mg.length&&!mg.includes(S.cg))S.cg=mg[0];const ms=Object.keys(all).filter(u=>L(all[u],'groups').includes(S.cg));co=`<div class="card"><h2>🧑‍🏫 Panel de entrenador</h2>${mg.length?`<label>Grupo</label><select data-s="cg">${mg.map(g=>`<option value="${esc(g)}"${S.cg===g?' selected':''}>${esc(grp[g].name)}</option>`).join('')}</select>${ms.map(u=>{const ts=L(all[u],'times').slice().sort((x,y)=>x.d<y.d?1:-1),nx=L(all[u],'comps').filter(c=>c.d>=iso(new Date())).sort((x,y)=>x.d<y.d?-1:1)[0];return `<div class="item"><div><b>${nm(u)}</b><div class="sub">${ts.length} tiempos · último: ${ts[0]?fdate(ts[0].d):'sin registros'}${nx?' · compite: '+esc(nx.n)+' ('+dl(nx.d)+')':''}</div></div></div>`}).join('')}`:'<div class="empty">Crea o únete a un grupo para ver a tu equipo.</div>'}</div>`}
-  return `<div class="tip"><b>Cómo se usa:</b> intercambia tarjetas con tus amigos (arriba) y aparecerán en tu ranking. Para un equipo, crea un grupo y comparte su código.</div>
+  return `<div class="tip"><b>Cómo se usa:</b> pásale tu usuario a un amigo (o pídele el suyo), agrégalo y cuando te acepte aparecerá en tu ranking. Para un equipo, crea un grupo y comparte su código.</div>
   <div class="card"><h2>Mi usuario 👤</h2><label>Nombre</label><input id="nm" maxlength="30" value="${esc(d.name||'')}" placeholder="Tu nombre"><label>Club (opcional)</label><input id="cb" maxlength="40" value="${esc(d.club||'')}" placeholder="Ej: Club Delfines"><div class="sub" style="margin-top:6px">Tu usuario: <b>@${esc(d.username)}</b></div><button class="mini" style="margin-top:8px" data-a="coach">${d.coach?'✅ Modo entrenador activado':'🧑‍🏫 Activar modo entrenador'}</button></div>
-  ${window.OFFLINE?`<div class="card"><h2>Compartir con amigos 📤</h2><div class="sub">Descarga tu tarjeta y envíasela por WhatsApp. Importa la tarjeta de un amigo para verlo en tu ranking (vuelve a importarla para actualizar sus tiempos).</div><button class="btn" data-a="exp">Descargar mi tarjeta</button><label>Importar la tarjeta de un amigo</label><input type="file" id="imp" accept=".json,application/json"></div>`:''}<div class="card"><h2>Amigos 🤝</h2><label>Buscar amigo por usuario</label><div class="row"><input id="fq" placeholder="@usuario" autocapitalize="none"><button class="mini" data-a="addf">Agregar</button></div>
+  <div class="card"><h2>Amigos 🤝</h2><label>Buscar amigo por usuario</label><div class="row"><input id="fq" placeholder="@usuario" autocapitalize="none"><button class="mini" data-a="addf">Agregar</button></div>
   ${inc.length?'<label>Quieren ser tus amigos</label>'+inc.map(u=>row(u,`<button class="mini" data-a="accf" data-v="${esc(u)}">Aceptar</button>`)).join(''):''}
   ${fs.map(u=>row(u,`<button class="x" aria-label="Quitar" data-a="delf" data-v="${esc(u)}">×</button>`)).join('')}
   ${pend.map(u=>row(u,`<span class="sub">esperando respuesta <button class="x" aria-label="Cancelar" data-a="delf" data-v="${esc(u)}">×</button></span>`)).join('')}
@@ -323,15 +336,14 @@ function vA(d){
 function vP(d){
   const ph=circle().flatMap(u=>L(all[u],'media').map(m=>({...m,u})).concat(L(all[u],'acts').filter(a=>a.ph).map(a=>({mid:a.id,id:a.ph,v:false,t:a.t,d:a.d,u,act:1})))).sort((a,b)=>a.d<b.d?1:-1);
   return `<div class="tip"><b>Cómo se usa:</b> toca “Elegir archivo”, escoge una foto o video de la competencia y toca Subir. Tus amigos y compañeros de grupo también ven lo que subes.</div>
-  <div class="card"><h2>Galería de competencias 📸</h2>${as?`<label>Competencia (opcional)</label><input id="fc" placeholder="Ej: Torneo Nacional"><label>Foto (esta versión no guarda videos)</label><input type="file" id="fi" accept="image/*"><button class="btn" data-a="addm">Subir</button>`:'<div class="sub">Para subir archivos necesitas permiso de colaborador en este enlace.</div>'}</div>
+  <div class="card"><h2>Galería de competencias 📸</h2>${as?`<label>Competencia (opcional)</label><input id="fc" placeholder="Ej: Torneo Nacional"><label>Foto o video (máx. 20 MB)</label><input type="file" id="fi" accept="image/*,video/*"><button class="btn" data-a="addm">Subir</button>`:'<div class="sub">Para subir archivos necesitas permiso de colaborador en este enlace.</div>'}</div>
   <div class="card"><h2>Fotos de mi gente</h2>${ph.length?`<div class="gal">${ph.map(m=>`<figure>${m.v?`<video src="${esc(bsrc(m.id))}" controls preload="metadata"></video>`:`<img src="${esc(bsrc(m.id))}" alt="Foto de competencia" loading="lazy">`}<figcaption>${esc(m.t||'Sin título')} · ${nm(m.u)}${m.u===me?` <button class="x" style="font-size:1rem;padding:0 4px" aria-label="Borrar" data-a="${m.act?'dela':'delm'}" data-v="${esc(m.mid)}">×</button>`:''}</figcaption>${rxh(m.mid)}</figure>`).join('')}</div>`:'<div class="empty">Aún no hay fotos. ¡Sube la primera!</div>'}</div>`;
 }
 
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.s){S[t.dataset.s]=t.value;render(true)}
   else if(t.id==='nm'){save({name:t.value.trim().slice(0,30)})}
-  else if(t.id==='cb'){save({club:t.value.trim().slice(0,40)})}
-  else if(t.id==='imp'&&t.files[0]){importCard(t.files[0])}});
+  else if(t.id==='cb'){save({club:t.value.trim().slice(0,40)})}});
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v,d=D(),val=id=>($('#'+id)||{}).value||'';
   if(a==='tab'){S.tab=v;render(true);scrollTo(0,0)}
@@ -358,7 +370,6 @@ document.addEventListener('click',async e=>{
   else if(a==='ics'){const c=circle().flatMap(u=>L(all[u],'comps')).find(x=>x.id===v);if(!c)return;try{await dw.save({filename:'competencia.ics',data:ics(c)});say('Ábrelo para guardar el recordatorio 🔔')}catch(x){say('No se guardó el archivo.')}}
   else if(a==='rx'){const e=t.dataset.e,cur=((rx[me]||{}).items||{})[v]||{};await rset(v,{e:cur.e===e?'':e})}
   else if(a==='cmt'){const c=val('c_'+v).trim().slice(0,80);if(!c)return;await rset(v,{c});say('Comentario enviado')}
-  else if(a==='exp'){const cd={v:1,doc:{...d,media:L(d,'media').slice(-6)},groups:Object.fromEntries(L(d,'groups').filter(g=>grp[g]).map(g=>[g,grp[g]]))};await dw.save({filename:'tarjeta-'+(d.username||'swim')+'.json',data:JSON.stringify(cd)});say('Envía este archivo a tus amigos 📤')}
   else if(a==='goal'){const ms=pt(val('gt'));if(!ms)return say('Escríbela así: 1:02.00 o 28.45');await save({goals:{...(d.goals||{}),[S.k]:ms}});say('🎯 Meta fijada')}
   else if(a==='csv'){const rows=[['Prueba','Piscina','Tiempo','Fecha','Competencia'],...L(d,'times').slice().sort((x,y)=>x.d<y.d?-1:1).map(t=>[t.ev,t.cr,fmt(t.ms),t.d,t.m||''])];
     try{await dw.save({filename:'mis-tiempos.csv',data:rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')})}catch(x){say('No se guardó el archivo.')}}
@@ -373,7 +384,7 @@ document.addEventListener('click',async e=>{
   else if(a==='joing'){const g=val('gq').trim().toLowerCase();if(!grp[g])return say('No encontré ese grupo.');await save({groups:[...new Set([...L(d,'groups'),g])]});say('¡Te uniste al grupo!')}
   else if(a==='leaveg')await save({groups:L(d,'groups').filter(x=>x!==v)});
   else if(a==='addm'){const f=($('#fi')||{}).files?.[0];if(!f)return say('Elige un archivo primero.');t.disabled=true;t.textContent='Subiendo…';
-    try{const r=await as.upload(f);await save({media:[...L(d,'media'),{mid:uid(),id:r.id,v:f.type.startsWith('video'),t:val('fc').trim(),d:iso(new Date())}]});say('¡Subido!')}catch(x){say('No se pudo subir (en esta versión solo fotos y con espacio limitado).');render(true)}}
+    try{const r=await as.upload(f);await save({media:[...L(d,'media'),{mid:uid(),id:r.id,v:f.type.startsWith('video'),t:val('fc').trim(),d:iso(new Date())}]});say('¡Subido!')}catch(x){say('No se pudo subir (máx. 20 MB).');render(true)}}
   else if(a==='delm')await save({media:L(d,'media').filter(x=>x.mid!==v)});
 });
 
